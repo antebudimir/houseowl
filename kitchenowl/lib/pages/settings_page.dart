@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
@@ -599,15 +597,6 @@ class _SettingsPageState extends State<SettingsPage> {
                   "https://hosted.weblate.org/engage/kitchenowl",
                 ),
               ),
-              if (kIsWeb || !Platform.isIOS)
-                ListTile(
-                  title: Text(AppLocalizations.of(context)!.supportDevelopment),
-                  leading: const Icon(Icons.volunteer_activism_rounded),
-                  onTap: () => openUrl(
-                    context,
-                    "https://liberapay.com/tombursch",
-                  ),
-                ),
               if (termsUrl != null && isValidUrl(termsUrl))
                 ListTile(
                   title: Text(AppLocalizations.of(context)!.terms),

@@ -537,7 +537,7 @@ class ApiService {
     bool customScheme = !kIsWeb;
     final res = await get(Uri(path: '/auth/oidc', queryParameters: {
       if (provider != null) "provider": provider,
-      if (customScheme) "kitchenowl_scheme": customScheme.toString(),
+      if (customScheme) "houseowl_scheme": customScheme.toString(),
     }).toString());
     if (res.statusCode == 200) {
       final body = jsonDecode(res.body);

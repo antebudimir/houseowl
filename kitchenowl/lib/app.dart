@@ -241,7 +241,7 @@ class _AppState extends State<App> with WidgetsBindingObserver {
                   themeMode: state.themeMode,
                   color: AppColors.green,
                   debugShowCheckedModeBanner: false,
-                  restorationScopeId: "com.tombursch.kitchenowl",
+                  restorationScopeId: "com.antebudimir.houseowl",
                   routerConfig: router,
                 );
               }),
