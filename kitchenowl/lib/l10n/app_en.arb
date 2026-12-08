@@ -40,6 +40,7 @@
     }
   },
   "@address": {},
+  "@addressInvalid": {},
   "@admin": {},
   "@analysingWebsite": {},
   "@appDescription": {},
@@ -503,6 +504,7 @@
   "addTag": "Add tag",
   "addedBy": "Added by {name}",
   "address": "Address",
+  "addressInvalid": "Please enter a valid address (e.g. https://example.com)",
   "admin": "Admin",
   "analysingWebsite": "Analysing website...",
   "appDescription": "HouseOwl helps you organize your grocery life.",

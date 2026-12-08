@@ -31,8 +31,8 @@ class BackgroundTask {
     if (forcedOfflineMode) return;
 
     Config.packageInfo = PackageInfo.fromPlatform();
-    final url =
-        await preferenceStorage.read(key: 'URL') ?? Config.defaultServer;
+    final url = await preferenceStorage.read(key: 'URL');
+    if (url == null || url.isEmpty) return;
     final secureStorage = SecureStorage.getInstance();
     final token = await secureStorage.read(key: 'TOKEN');
 

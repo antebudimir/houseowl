@@ -49,15 +49,14 @@ class _SettingsPageState extends State<SettingsPage> {
         (BlocProvider.of<AuthCubit>(context).state as Authenticated).user;
     final isOffline = App.isOffline;
 
-    final String privacyPolicyUrl = (App.serverInfo is ConnectedServerInfoState)
-        ? (App.serverInfo as ConnectedServerInfoState).privacyPolicyUrl ??
-            "https://kitchenowl.org/privacy"
-        : "https://kitchenowl.org/privacy";
+    final String? privacyPolicyUrl =
+        (App.serverInfo is ConnectedServerInfoState)
+            ? (App.serverInfo as ConnectedServerInfoState).privacyPolicyUrl
+            : null;
 
-    final String termsUrl = (App.serverInfo is ConnectedServerInfoState)
-        ? (App.serverInfo as ConnectedServerInfoState).termsUrl ??
-            "https://kitchenowl.org/terms"
-        : "https://kitchenowl.org/terms";
+    final String? termsUrl = (App.serverInfo is ConnectedServerInfoState)
+        ? (App.serverInfo as ConnectedServerInfoState).termsUrl
+        : null;
 
     final body = CustomScrollView(
       primary: true,
@@ -609,16 +608,18 @@ class _SettingsPageState extends State<SettingsPage> {
                     "https://liberapay.com/tombursch",
                   ),
                 ),
-              ListTile(
-                title: Text(AppLocalizations.of(context)!.terms),
-                leading: const Icon(Icons.attach_file_rounded),
-                onTap: () => openUrl(context, termsUrl),
-              ),
-              ListTile(
-                title: Text(AppLocalizations.of(context)!.privacyPolicy),
-                leading: const Icon(Icons.privacy_tip_rounded),
-                onTap: () => openUrl(context, privacyPolicyUrl),
-              ),
+              if (termsUrl != null && isValidUrl(termsUrl))
+                ListTile(
+                  title: Text(AppLocalizations.of(context)!.terms),
+                  leading: const Icon(Icons.attach_file_rounded),
+                  onTap: () => openUrl(context, termsUrl),
+                ),
+              if (privacyPolicyUrl != null && isValidUrl(privacyPolicyUrl))
+                ListTile(
+                  title: Text(AppLocalizations.of(context)!.privacyPolicy),
+                  leading: const Icon(Icons.privacy_tip_rounded),
+                  onTap: () => openUrl(context, privacyPolicyUrl),
+                ),
               ListTile(
                 title:
                     Text(MaterialLocalizations.of(context).licensesPageTitle),

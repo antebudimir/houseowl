@@ -112,10 +112,9 @@ class _LoginPageState extends State<LoginPage> {
                               style: Theme.of(context).textTheme.headlineLarge,
                             ),
                             const SizedBox(height: 10),
-                            if (!App.isDefaultServer)
-                              Text(
-                                '${AppLocalizations.of(context)!.loginTo} ${Uri.parse(ApiService.getInstance().baseUrl).authority}',
-                              ),
+                            Text(
+                              '${AppLocalizations.of(context)!.loginTo} ${Uri.parse(ApiService.getInstance().baseUrl).authority}',
+                            ),
                             if (_displayUsernamePassword()) ...[
                               const SizedBox(height: 10),
                               TextField(

@@ -184,20 +184,6 @@ class _SettingsUserPageState extends State<SettingsUserPage> {
                       ),
                       onChanged: cubit.setName,
                     ),
-                    if (cubit.userId == null && App.isDefaultServer) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        AppLocalizations.of(context)!.accountCreateHint,
-                        style:
-                            Theme.of(context).textTheme.labelMedium?.copyWith(
-                                  color: Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.color
-                                      ?.withAlpha(204),
-                                ),
-                      ),
-                    ],
                     const SizedBox(height: 8),
                     if (cubit.userId != null)
                       BlocBuilder<SettingsUserCubit, SettingsUserState>(

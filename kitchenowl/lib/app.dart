@@ -13,7 +13,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
-import 'package:houseowl/config.dart';
 import 'package:houseowl/cubits/auth_cubit.dart';
 import 'package:houseowl/cubits/server_info_cubit.dart';
 import 'package:houseowl/cubits/settings_cubit.dart';
@@ -40,8 +39,6 @@ class App extends StatefulWidget {
   static bool get isForcedOffline =>
       _instance!._authCubit.state.forcedOfflineMode;
 
-  static bool get isDefaultServer => currentServer == Config.defaultServer;
-
   /// Global messenger so services without a BuildContext (offline queue
   /// flush, background fetch) can surface snackbars.
   static final GlobalKey<ScaffoldMessengerState> scaffoldMessengerKey =
@@ -59,11 +56,12 @@ class App extends StatefulWidget {
     );
   }
 
-  static String get currentServer => ApiService.getInstance().baseUrl.isEmpty
-      ? Config.defaultServer
-      : ApiService.getInstance()
-          .baseUrl
-          .substring(0, ApiService.getInstance().baseUrl.length - 4);
+  static String get currentServer {
+    final baseUrl = ApiService.getInstance().baseUrl;
+    return baseUrl.isEmpty
+        ? ""
+        : baseUrl.substring(0, baseUrl.length - 4);
+  }
 
   static SettingsState get settings => _instance!._settingsCubit.state;
 

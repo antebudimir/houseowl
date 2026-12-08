@@ -1,7 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:houseowl/config.dart';
 import 'package:houseowl/models/user.dart';
 import 'package:houseowl/services/api/api_service.dart';
 import 'package:houseowl/services/storage/mem_storage.dart';
@@ -33,8 +32,11 @@ class AuthCubit extends Cubit<AuthState> {
     String? url;
     url = kIsWeb
         ? html.getBaseUri()
-        : await PreferenceStorage.getInstance().read(key: 'URL') ??
-            Config.defaultServer;
+        : await PreferenceStorage.getInstance().read(key: 'URL');
+    if (url == null || url.isEmpty) {
+      emit(const Setup());
+      return;
+    }
     final token = await SecureStorage.getInstance().read(key: 'TOKEN');
     _newConnection(url, token: token, storeData: false);
   }
@@ -113,12 +115,6 @@ class AuthCubit extends Cubit<AuthState> {
     if (!url.contains("http")) url = "https://" + url;
 
     _newConnection(url);
-  }
-
-  void setupDefaultServer() async {
-    if (kIsWeb) return;
-    emit(const Loading());
-    _newConnection(Config.defaultServer, storeData: false);
   }
 
   User? getUser() {

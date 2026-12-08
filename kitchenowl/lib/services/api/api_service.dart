@@ -534,8 +534,7 @@ class ApiService {
 
   Future<(String?, String?, String?)> getLoginOIDCUrl(
       [String? provider]) async {
-    bool customScheme =
-        !kIsWeb && baseUrl != "${Config.defaultServer}$_API_PATH";
+    bool customScheme = !kIsWeb;
     final res = await get(Uri(path: '/auth/oidc', queryParameters: {
       if (provider != null) "provider": provider,
       if (customScheme) "kitchenowl_scheme": customScheme.toString(),

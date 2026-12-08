@@ -17,11 +17,6 @@ class _SetupPageState extends State<SetupPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        leading: BackButton(
-          onPressed: _setupDefault,
-        ),
-      ),
       extendBodyBehindAppBar: true,
       body: SafeArea(
         top: false,
@@ -50,11 +45,23 @@ class _SetupPageState extends State<SetupPage> {
                         labelText: AppLocalizations.of(context)!.address,
                         hintText: 'https://localhost',
                       ),
-                      validator: (s) => s == null || s.isEmpty
-                          ? AppLocalizations.of(context)!.fieldCannotBeEmpty(
-                              AppLocalizations.of(context)!.address,
-                            )
-                          : null,
+                      validator: (s) {
+                        if (s == null || s.isEmpty) {
+                          return AppLocalizations.of(context)!.fieldCannotBeEmpty(
+                            AppLocalizations.of(context)!.address,
+                          );
+                        }
+                        if (s.contains(RegExp(r'\s'))) {
+                          return AppLocalizations.of(context)!.addressInvalid;
+                        }
+                        final candidate =
+                            s.contains("://") ? s : "https://$s";
+                        final uri = Uri.tryParse(candidate);
+                        if (uri == null || uri.host.isEmpty) {
+                          return AppLocalizations.of(context)!.addressInvalid;
+                        }
+                        return null;
+                      },
                     ),
                     Padding(
                       padding: const EdgeInsets.only(top: 16, bottom: 8),
@@ -77,9 +84,5 @@ class _SetupPageState extends State<SetupPage> {
     if (_formKey.currentState!.validate()) {
       BlocProvider.of<AuthCubit>(context).setupServer(urlController.text);
     }
-  }
-
-  void _setupDefault() {
-    BlocProvider.of<AuthCubit>(context).setupDefaultServer();
   }
 }
